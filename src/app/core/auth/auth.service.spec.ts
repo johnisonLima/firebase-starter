@@ -7,6 +7,8 @@ import {
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
   signOut,
   type Auth,
   type User,
@@ -57,6 +59,7 @@ describe('AuthService', () => {
   const ensureProfileMock = vi.fn();
 
   const signInMock = vi.mocked(signInWithEmailAndPassword);
+  const signInWithPopupMock = vi.mocked(signInWithPopup);
   const registerMock = vi.mocked(createUserWithEmailAndPassword);
   const sendEmailVerificationMock = vi.mocked(sendEmailVerification);
   const sendPasswordResetEmailMock = vi.mocked(sendPasswordResetEmail);
@@ -80,6 +83,7 @@ describe('AuthService', () => {
     });
 
     signInMock.mockResolvedValue({} as UserCredential);
+    signInWithPopupMock.mockResolvedValue({} as UserCredential);
     registerMock.mockResolvedValue({} as UserCredential);
     sendEmailVerificationMock.mockResolvedValue(undefined);
     sendPasswordResetEmailMock.mockResolvedValue(undefined);
@@ -197,6 +201,43 @@ describe('AuthService', () => {
       await expect(operation).rejects.toBe(error);
 
       expect(service.error()).toBe('E-mail ou senha inválidos.');
+      expect(service.loading()).toBe(false);
+    });
+  });
+
+  describe('login com Google', () => {
+    it('usa GoogleAuthProvider e signInWithPopup, limpando erro e gerenciando loading', async () => {
+      const deferred = createDeferred<UserCredential>();
+      signInWithPopupMock.mockReturnValue(deferred.promise);
+      signInMock.mockRejectedValueOnce(
+        new FirebaseError('auth/invalid-credential', 'Credenciais inválidas'),
+      );
+      await expect(service.login('bad@example.com', 'bad-password')).rejects.toBeDefined();
+      expect(service.error()).toBe('E-mail ou senha inválidos.');
+
+      const operation = service.loginWithGoogle();
+
+      expect(signInWithPopupMock).toHaveBeenCalledTimes(1);
+      const [auth, provider] = signInWithPopupMock.mock.calls[0];
+      expect(auth).toBe(authMock);
+      expect(provider).toBeInstanceOf(GoogleAuthProvider);
+      expect(service.loading()).toBe(true);
+      expect(service.error()).toBeNull();
+
+      deferred.resolve({} as UserCredential);
+      await operation;
+
+      expect(service.loading()).toBe(false);
+      expect(service.error()).toBeNull();
+    });
+
+    it('propaga falha, mapeia erro centralizado e finaliza loading', async () => {
+      const error = new FirebaseError('auth/popup-blocked', 'Popup bloqueado');
+      signInWithPopupMock.mockRejectedValue(error);
+
+      await expect(service.loginWithGoogle()).rejects.toBe(error);
+
+      expect(service.error()).toBe('O navegador bloqueou a janela de autenticação.');
       expect(service.loading()).toBe(false);
     });
   });

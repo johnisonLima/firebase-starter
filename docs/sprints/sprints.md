@@ -4,7 +4,7 @@
 
 Este documento registra o histórico das Sprints executadas durante o desenvolvimento do Firebase Starter.
 
-Os itens concluídos refletem o histórico informado para o projeto. Este documento não acrescenta resultados de testes, funcionalidades ou decisões arquiteturais além do que foi registrado.
+Os itens concluídos registram as entregas e evidências verificadas de cada Sprint, sem substituir os documentos de requisitos, arquitetura ou decisões técnicas.
 
 ---
 
@@ -67,3 +67,33 @@ Os itens concluídos refletem o histórico informado para o projeto. Este docume
 - Testes E2E.
 - CI e GitHub Actions.
 - Documentação.
+
+---
+
+## Sprint 6 — Autenticação com Google
+
+**Status: concluída.**
+
+### Objetivo
+
+Adicionar autenticação por uma conta Google utilizando o Firebase Authentication e integrá-la aos fluxos de autenticação existentes.
+
+### Entregas
+
+- Ação de login Google na tela de Login, integrada ao `AuthService`.
+- Autenticação por popup com `GoogleAuthProvider` e `signInWithPopup()`.
+- Reutilização do mecanismo `execute()` para Loading, limpeza de erros anteriores e mapeamento centralizado de falhas.
+- Integração ao estado observado pelo Firebase Auth, guards, navegação ao dashboard e sincronização de perfil existente.
+- Configuração de `browserPopupRedirectResolver` em `initializeAuth()`, preservando `browserLocalPersistence`.
+- Cobertura unitária do serviço, do mapeamento de erros e do componente Login; cobertura E2E mockada da ação na tela.
+
+### Validação
+
+- 304 testes unitários aprovados; os 15 testes específicos do componente Login também passaram em execução isolada.
+- 96 testes E2E mockados aprovados nos projetos Chromium, Firefox e WebKit.
+- `git diff --check` sem problemas nos arquivos de teste.
+- Validação manual informada: login com conta Google existente e, em seguida, login com e-mail e senha da mesma conta.
+
+### Limitação de validação
+
+A suíte E2E autenticada não foi executada. Os testes E2E mockados não abrem uma janela OAuth nem dependem de uma conta Google; a integração com o SDK é coberta pelos testes unitários e a autenticação foi validada manualmente.

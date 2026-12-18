@@ -10,22 +10,6 @@ Cada Sprint deverá entregar uma funcionalidade completa, respeitando as ADRs ex
 
 # Nova rodada de Sprints
 
-## Sprint 6 — Autenticação com Google
-
-**Objetivo**
-
-Adicionar autenticação utilizando uma conta Google.
-
-### Entregas
-
-- Login com Google.
-- Integração com Firebase Authentication.
-- Tratamento de erros.
-- Loading.
-- Integração com o fluxo de autenticação existente.
-
----
-
 ## Sprint 7 — Autenticação por telefone
 
 **Objetivo**

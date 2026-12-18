@@ -28,6 +28,10 @@ test.describe('Login', () => {
     await expect(
       page.getByRole('button', { name: 'Entrar' }),
     ).toBeVisible();
+
+    await expect(
+      page.getByRole('button', { name: 'Continuar com Google' }),
+    ).toBeVisible();
   });
 
   test('permite acessar o cadastro', async ({ page }) => {

@@ -2,7 +2,7 @@
 
 ## 1. Introdução
 
-Este documento cataloga os requisitos funcionais e não funcionais identificados no Firebase Starter a partir da implementação atual, dos testes, das Sprints concluídas, do planejamento das Sprints 6 a 11, do backlog, das FIXs concluídas, das ADRs e da documentação arquitetural.
+Este documento cataloga os requisitos funcionais e não funcionais identificados no Firebase Starter a partir da implementação atual, dos testes, das Sprints concluídas, do planejamento das Sprints 7 a 11, do backlog, das FIXs concluídas, das ADRs e da documentação arquitetural.
 
 O catálogo tem como finalidade servir de base para a compreensão do escopo do projeto, para a identificação do que já foi implementado e do que permanece planejado, e para a futura elaboração da matriz de rastreabilidade.
 
@@ -23,7 +23,7 @@ Fazem parte deste catálogo:
 - componentes e recursos compartilhados da interface;
 - integração HTTP e controle de carregamento;
 - atributos de arquitetura, segurança, acessibilidade, responsividade, usabilidade, testabilidade, desempenho e compatibilidade;
-- requisitos previstos nas Sprints 6 a 11 e no backlog, identificados como planejados.
+- requisitos previstos nas Sprints 7 a 11 e no backlog, identificados como planejados.
 
 Não fazem parte deste documento:
 
@@ -72,8 +72,8 @@ As categorias indicam a natureza predominante do requisito: Autenticação, Nave
 
 A coluna **Referência** indica a origem ou o planejamento identificável:
 
-- `Sprint 1` a `Sprint 5`: histórico em `docs/sprints/sprints.md`;
-- `Sprint 6` a `Sprint 11`: planejamento em `docs/sprints/sprint-planning.md`;
+- `Sprint 1` a `Sprint 6`: histórico em `docs/sprints/sprints.md`;
+- `Sprint 7` a `Sprint 11`: planejamento em `docs/sprints/sprint-planning.md`;
 - `Backlog`: itens sem Sprint definida em `docs/sprints/backlog.md`;
 - `ADR-xxx`: decisão arquitetural relacionada;
 - `FIX-xxx`: correção e evidência de encerramento em `docs/requirements/remediation-backlog.md` e nos checklists de FIX;
@@ -85,9 +85,9 @@ A coluna **Referência** indica a origem ou o planejamento identificável:
 
 | Status | Requisitos funcionais | Requisitos não funcionais | Total |
 |---|---:|---:|---:|
-| Implementado | 55 | 39 | 94 |
+| Implementado | 57 | 39 | 96 |
 | Parcialmente implementado | 0 | 1 | 1 |
-| Planejado | 18 | 2 | 20 |
+| Planejado | 16 | 2 | 18 |
 | A validar | 0 | 1 | 1 |
 | **Total** | **73** | **43** | **116** |
 
@@ -132,6 +132,8 @@ Os requisitos desta seção possuem implementação total ou parcial no código 
 | RF-024 | Restrição por e-mail verificado | Exige e-mail verificado para acessar o dashboard. | Segurança | Implementado | Sprint 4 |
 | RF-025 | Redirecionamento para verificação | Encaminha usuário autenticado com e-mail não verificado para `/verify-email`. | Navegação | Implementado | Sprint 4 |
 | RF-026 | Redirecionamento pós-login e pós-verificação | Após login, encaminha usuários com e-mail verificado ao dashboard e usuários não verificados à tela de verificação. Após a reverificação confirmar o e-mail, encaminha o usuário ao dashboard. | Navegação | Implementado | Sprint 2 e 4 |
+| RF-055 | Login com Google | Permite autenticar-se com uma conta Google integrada ao Firebase Authentication por popup. | Autenticação | Implementado | Sprint 6 |
+| RF-056 | Integração do login Google ao fluxo existente | Integra o login Google ao estado de autenticação, guards, navegação e sincronização do perfil já existentes. | Autenticação | Implementado | Sprint 6 |
 
 ### 4.3 Persistência e dados
 
@@ -280,8 +282,6 @@ Os requisitos desta seção constam em planejamento ou backlog, mas não possuem
 
 | ID | Título | Descrição verificável | Categoria | Status | Referência |
 |---|---|---|---|---|---|
-| RF-055 | Login com Google | Permite autenticar-se com uma conta Google integrada ao Firebase Authentication. | Autenticação | Planejado | Sprint 6 |
-| RF-056 | Integração do login Google ao fluxo existente | Integra o login Google ao estado de autenticação, guards e navegação já existentes. | Autenticação | Planejado | Sprint 6 |
 | RF-057 | Autenticação por telefone | Permite iniciar a autenticação informando um número de telefone. | Autenticação | Planejado | Sprint 7 |
 | RF-058 | Validação de código SMS | Permite informar e validar o código de verificação enviado por SMS. | Autenticação | Planejado | Sprint 7 |
 | RF-059 | Pesquisa de registros | Permite pesquisar registros nas listagens de dados. | Dados | Planejado | Sprint 8 |

@@ -1,11 +1,20 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { createUserWithEmailAndPassword, onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, User } from 'firebase/auth';
+import { createUserWithEmailAndPassword, 
+      onAuthStateChanged, 
+      sendEmailVerification, 
+      sendPasswordResetEmail, 
+      signInWithEmailAndPassword, 
+      signOut, 
+      User, 
+      GoogleAuthProvider,
+      signInWithPopup 
+} from 'firebase/auth';
 import { getAuthErrorMessage } from './auth.errors';
 
 import { FIREBASE_AUTH } from '../firebase/firebase.tokens';
 import { UserRepository } from '@core/data/repositories/user.repository';
 
-export type AuthState =
+export type AuthState =   
   | 'unknown'
   | 'authenticated'
   | 'unauthenticated';
@@ -97,6 +106,15 @@ export class AuthService {
   async login(email: string, password: string): Promise<void> {
     await this.execute(() =>
       signInWithEmailAndPassword(this.auth, email, password)
+    );
+  }
+
+  async loginWithGoogle(): Promise<void> {
+    await this.execute(() =>
+      signInWithPopup(
+        this.auth,
+        new GoogleAuthProvider()
+      )
     );
   }
 

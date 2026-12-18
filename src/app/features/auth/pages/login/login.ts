@@ -115,6 +115,17 @@ export class Login {
     }   
   }
 
+  async loginWithGoogle(): Promise<void> {
+    try {
+      await this.authService.loginWithGoogle();
+
+      this.router.navigate(['/dashboard']);
+    } catch (error) {
+      // O AuthService já atualizou o estado de erro.
+      console.error('Google Authentication Error:', error);
+    }
+  }
+
   private getLoginErrorMessage(error: unknown): string {
     const code = (error as { code?: string })?.code;
 

@@ -3,6 +3,7 @@ import { vi } from 'vitest';
 interface FirebaseAuthMock {
   onAuthStateChanged: ReturnType<typeof vi.fn>;
   signInWithEmailAndPassword: ReturnType<typeof vi.fn>;
+  signInWithPopup: ReturnType<typeof vi.fn>;
   createUserWithEmailAndPassword: ReturnType<typeof vi.fn>;
   sendEmailVerification: ReturnType<typeof vi.fn>;
   sendPasswordResetEmail: ReturnType<typeof vi.fn>;
@@ -37,6 +38,7 @@ vi.mock('firebase/auth', async importOriginal => {
   const firebaseAuthMock = (globalWithMock.__firebaseAuthMock ??= {
     onAuthStateChanged: vi.fn(),
     signInWithEmailAndPassword: vi.fn(),
+    signInWithPopup: vi.fn(),
     createUserWithEmailAndPassword: vi.fn(),
     sendEmailVerification: vi.fn(),
     sendPasswordResetEmail: vi.fn(),
