@@ -16,6 +16,7 @@ O escopo atual dos E2E inclui:
 - cadastro com operações simuladas do Firebase Auth;
 - recuperação de senha com operações simuladas;
 - verificação de e-mail, incluindo reenvio e confirmação;
+- criação idempotente do perfil em `users/{uid}` após confirmar o e-mail, com operações do Firestore simuladas;
 - dashboard, logout e persistência de sessão;
 - proteção de rotas para usuários não autenticados;
 - redirecionamento de usuários autenticados;
@@ -52,6 +53,8 @@ tests/
 │   ├── app/
 │   ├── auth/
 │   ├── support/
+│   │   ├── firebase-auth-routes.ts
+│   │   └── firebase-firestore-routes.ts
 │   └── auth.setup.ts
 └── firestore/
     ├── firestore.rules.test-utils.ts
@@ -67,7 +70,8 @@ tests/
 - `tests/playwright/auth/dashboard.spec.ts`: acesso não autenticado, sessão reutilizada, reload, logout e login real.
 - `tests/playwright/auth.setup.ts`: projeto de setup que realiza o login real e grava o `storageState`.
 - `tests/playwright/support/auth.ts`: caminho do estado de autenticação, leitura das credenciais e helper `login(page)`.
-- `tests/playwright/support/firebase-auth-routes.ts`: infraestrutura única de interceptação do Firebase Auth.
+- `tests/playwright/support/firebase-auth-routes.ts`: infraestrutura única de interceptação do Firebase Auth e registro do mock Firestore usado pelos fluxos de perfil.
+- `tests/playwright/support/firebase-firestore-routes.ts`: mock das operações REST do Firestore usadas na criação idempotente do perfil.
 - `tests/firestore/`: utilitário e arquivo de testes das Security Rules, executados em configuração separada do Playwright.
 
 O `playwright.config.ts` define um projeto `setup`, três projetos `mock-*` e três projetos `auth-*`, além do `baseURL` em `http://localhost:4200` e do `webServer` que inicia a aplicação.
@@ -161,7 +165,11 @@ Os cenários também verificam `handledOperations` para confirmar que a sequênc
 
 Os cenários com mocks não criam contas reais e não enviam e-mails reais. As operações de cadastro, recuperação e verificação são respondidas pela infraestrutura de interceptação. O comportamento fail-closed impede que uma operação não autorizada chegue ao Firebase real.
 
-A interceptação cobre apenas os hosts do Firebase Authentication. Outros serviços não são simulados por essa infraestrutura. A configuração padrão de E2E não conecta Firebase Emulators; cenários que não invocam Firestore não fazem operações nele.
+A interceptação do Firebase Auth cobre os hosts de Authentication. O mock Firestore é uma infraestrutura separada e intercepta somente as operações de perfil necessárias ao fluxo E2E; não acessa o Cloud Firestore. A configuração padrão de E2E não conecta Firebase Emulators.
+
+### Mock do Firestore para o perfil
+
+`tests/playwright/support/firebase-firestore-routes.ts` simula as operações REST `batchGet` e `commit` usadas pela transação de criação do perfil. O estado dos documentos é mantido apenas durante a página do teste; leituras e gravações permitidas limitam-se ao perfil do usuário do cenário. O mock registra operações e escritas de perfil e bloqueia requisições não suportadas. Assim, o E2E verifica o fluxo de verificação de e-mail e criação idempotente de `users/{uid}` sem acessar o Firestore real. As Security Rules são verificadas separadamente no Firestore Emulator, conforme `firestore-authorization.md`.
 
 ## 3.6 Navegadores e execução
 
@@ -280,7 +288,9 @@ O workflow não usa `pull_request_target`.
 
 A execução da FIX-020 e o run histórico [#118](https://github.com/johnisonLima/firebase-starter/actions/runs/43317356549) são evidências anteriores às correções: naquele run, `verify` passou e E2E falhou, motivando a FIX-026. A execução posterior do workflow atualizado passou no GitHub Actions. Em contextos sem secrets, os mocks continuam executando e os testes autenticados são explicitamente ignorados. O comportamento específico de Pull Requests de fork e Dependabot sem secrets não foi validado diretamente.
 
-Antes da implementação complementar da separação de projetos, a suíte local tinha 67 execuções aprovadas. A suíte atual lista e executa 73 execuções, incluindo setup: 63 mockadas e 10 autenticadas, mantendo Chromium, Firefox e WebKit. A validação final da FIX-026 também registrou 231 testes unitários, build e type-checks aprovados.
+Antes da implementação complementar da separação de projetos, a suíte local tinha 67 execuções aprovadas. Na validação da FIX-026, a configuração executou 73 casos, incluindo setup: 63 mockados e 10 autenticados, nos três navegadores. Nessa etapa também foram registrados 231 testes unitários, build e type-checks aprovados.
+
+Na validação final da FIX-025, a suíte Playwright completa passou com 106/106 nos três navegadores. O Codex executou Chromium, Firefox e WebKit. Na revisão independente, o Antigravity validou Chromium e WebKit; não conseguiu iniciar Firefox devido à limitação de sandbox `clone() ENOSYS`, sem identificar falha do navegador ou da implementação. A validação da FIX-025 também registrou Vitest 293/293 em três execuções consecutivas, Firestore Rules 35/35, type-checks Firestore e Playwright, build e `git diff --check` aprovados. O registro completo está na [FIX-025](../requirements/remediation-backlog.md#fix-025--integração-do-perfil-de-usuário-com-firebase-authentication-e-cloud-firestore-concluída).
 
 ## 3.8 Segurança
 

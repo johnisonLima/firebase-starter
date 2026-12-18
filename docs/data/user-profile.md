@@ -2,14 +2,14 @@
 
 ## Estado
 
-Esta especificação registra o contrato de dados do perfil. As Firestore Security Rules locais da FIX-021 validam os limites e formatos documentados; o ciclo de vida do perfil no frontend permanece pendente e está registrado na FIX-025 do [`remediation-backlog.md`](../requirements/remediation-backlog.md).
+Esta especificação registra o contrato de dados do perfil. As Firestore Security Rules locais da FIX-021 validam os limites e formatos documentados. O ciclo de vida inicial no frontend foi implementado e aprovado na FIX-025 do [`remediation-backlog.md`](../requirements/remediation-backlog.md); a implementação persiste inicialmente apenas o e-mail.
 
 ## Identidade e localização
 
 - **Coleção:** `users`
 - **Documento:** `users/{uid}`
 - **Identificador:** UID correspondente da conta Firebase Authentication.
-- Cada conta possui no máximo um perfil, identificado diretamente pelo UID.
+- Cada conta com e-mail verificado pode possuir no máximo um perfil, identificado diretamente pelo UID.
 - O campo `id` não precisa ser persistido no documento. Caso o modelo TypeScript implemente a abstração `Entity` existente, o repositório pode expor o UID como `id` sem duplicá-lo nos dados armazenados.
 
 ## Modelo proposto
@@ -46,7 +46,7 @@ Campos opcionais podem ser omitidos. Campos fora deste contrato são rejeitados 
 
 ## Regras de negócio
 
-1. Cada conta Authentication possui um único perfil em `users/{uid}`.
+1. Cada conta Authentication com e-mail verificado pode possuir no máximo um perfil em `users/{uid}`; a criação ocorre somente após a confirmação da verificação.
 2. O UID da conta é a chave do documento e a relação entre Authentication e Firestore.
 3. O UID não precisa ser repetido como campo `id` no documento persistido.
 4. Firebase Authentication é a fonte oficial do e-mail; `users/{uid}.email` é uma cópia sincronizada.
@@ -61,14 +61,13 @@ Campos opcionais podem ser omitidos. Campos fora deste contrato são rejeitados 
 
 ## Relação com a implementação atual
 
-O modelo TypeScript atual `User` contém somente `email`, e `Entity` define `id`. A implementação futura deverá alinhar esses tipos a este contrato sem persistir um campo `id` duplicado. As regras locais em `firestore.rules` aplicam a associação por UID e as validações de tamanho e calendário; isso não implementa por si só a sincronização de e-mail descrita aqui.
+O ciclo de vida implementado cria idempotentemente `users/{uid}` somente após a verificação do e-mail, usando o UID da conta como identificador e gravando inicialmente apenas `email`. Authentication continua sendo a fonte oficial desse valor. Uma falha de sincronização não encerra a sessão nem altera o estado global de autenticação. Excluir o perfil remove somente o documento Firestore. O modelo TypeScript atual `User` contém `email`, e `Entity` define `id`; o UID é exposto como identificador sem persistir um campo `id` duplicado. Os demais campos deste contrato e a sincronização após eventual alteração de e-mail permanecem sujeitos aos escopos futuros correspondentes. As Rules validam operações autorizadas independentemente desse ciclo de vida no cliente.
 
 ## Pendências
 
 - Definir e registrar os valores permitidos para `gender`, se o campo for mantido.
-- Alinhar o modelo TypeScript e validações de formulário ao contrato quando a funcionalidade de perfil correspondente for implementada.
-- Definir o mecanismo confiável de sincronização do e-mail no backend.
-- Implementar o ciclo de vida do perfil no frontend conforme a FIX-025, sem alterar as Security Rules concluídas na FIX-021.
+- Definir e implementar, em escopo futuro, a inclusão dos demais campos do modelo e suas validações, se forem necessários.
+- Definir o mecanismo confiável de sincronização no backend após eventual alteração de e-mail no Firebase Authentication.
 
 A política de autorização associada ao perfil está formalizada na [ADR-030](../adr/ADR-030-autorizacao-de-perfis-por-custom-claims-do-firebase-authentication.md) e na [matriz de autorização do Firestore](../security/firestore-authorization.md).
 

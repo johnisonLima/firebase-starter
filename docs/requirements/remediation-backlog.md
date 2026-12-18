@@ -41,7 +41,7 @@ As **20 FIXs da baseline estão encerradas**. A FIX-021 e as FIX-022, FIX-023 e 
 | D. Confirmação e definição | FIX-012 a FIX-020 | Encerradas por confirmação externa, decisão de escopo/documentação ou ampliação de cobertura E2E. |
 | **Total** | **FIX-001 a FIX-020** | **20 encerradas; pendências futuras relacionadas permanecem discriminadas abaixo.** |
 
-Permanecem como trabalho futuro ou definição de escopo, não como FIXs abertas: finalidade do dashboard (RF-070), melhorias genéricas sem critérios de aceite, avaliação WCAG 2.2 AA proposta para Sprint 11, checklist e verificação pós-publicação da Sprint 10, além da publicação/verificação das regras locais no Firebase remoto, sujeita a autorização específica. A futura API também deverá validar tokens com Firebase Admin SDK. A integração Angular do perfil permanece rastreada na FIX-025. A revisão do `firestore-debug.log`, reescrito durante a validação dos emuladores, é uma pendência documental independente da FIX-026 e não afeta seu encerramento.
+Permanecem como trabalho futuro ou definição de escopo, não como FIXs abertas: finalidade do dashboard (RF-070), melhorias genéricas sem critérios de aceite, avaliação WCAG 2.2 AA proposta para Sprint 11, checklist e verificação pós-publicação da Sprint 10, além da publicação/verificação das regras locais no Firebase remoto, sujeita a autorização específica. A futura API também deverá validar tokens com Firebase Admin SDK. O histórico e o encerramento da integração Angular do perfil estão registrados na FIX-025. A revisão do `firestore-debug.log`, reescrito durante a validação dos emuladores, é uma pendência documental independente da FIX-026 e não afeta seu encerramento.
 
 ### 3.2 FIXs posteriores à baseline
 

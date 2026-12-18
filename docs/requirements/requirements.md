@@ -2,7 +2,7 @@
 
 ## 1. Introdução
 
-Este documento cataloga os requisitos funcionais e não funcionais identificados no Firebase Starter a partir da implementação atual, dos testes, das Sprints concluídas, do planejamento das Sprints 6 a 10, do backlog, das ADRs e da documentação arquitetural.
+Este documento cataloga os requisitos funcionais e não funcionais identificados no Firebase Starter a partir da implementação atual, dos testes, das Sprints concluídas, do planejamento das Sprints 6 a 11, do backlog, das FIXs concluídas, das ADRs e da documentação arquitetural.
 
 O catálogo tem como finalidade servir de base para a compreensão do escopo do projeto, para a identificação do que já foi implementado e do que permanece planejado, e para a futura elaboração da matriz de rastreabilidade.
 
@@ -23,7 +23,7 @@ Fazem parte deste catálogo:
 - componentes e recursos compartilhados da interface;
 - integração HTTP e controle de carregamento;
 - atributos de arquitetura, segurança, acessibilidade, responsividade, usabilidade, testabilidade, desempenho e compatibilidade;
-- requisitos previstos nas Sprints 6 a 10 e no backlog, identificados como planejados.
+- requisitos previstos nas Sprints 6 a 11 e no backlog, identificados como planejados.
 
 Não fazem parte deste documento:
 
@@ -43,7 +43,8 @@ Fontes consultadas:
 - `tests/` e arquivos `*.spec.ts`;
 - `.github/workflows/ci.yml`;
 - `docs/sprints/sprints.md`, `docs/sprints/sprint-planning.md` e `docs/sprints/backlog.md`;
-- `docs/Architecture-v1.0.md`, `docs/project-status.md` e `docs/adr/`;
+- `docs/Architecture-v1.0.md`, `docs/project-status.md`, `docs/adr/` e `docs/requirements/remediation-backlog.md`;
+- `docs/data/user-profile.md` e `docs/security/firestore-authorization.md`;
 - `docs/ui/design-system/`.
 
 Critérios adotados:
@@ -72,7 +73,7 @@ As categorias indicam a natureza predominante do requisito: Autenticação, Nave
 A coluna **Referência** indica a origem ou o planejamento identificável:
 
 - `Sprint 1` a `Sprint 5`: histórico em `docs/sprints/sprints.md`;
-- `Sprint 6` a `Sprint 10`: planejamento em `docs/sprints/sprint-planning.md`;
+- `Sprint 6` a `Sprint 11`: planejamento em `docs/sprints/sprint-planning.md`;
 - `Backlog`: itens sem Sprint definida em `docs/sprints/backlog.md`;
 - `ADR-xxx`: decisão arquitetural relacionada;
 - `FIX-xxx`: correção e evidência de encerramento em `docs/requirements/remediation-backlog.md` e nos checklists de FIX;
@@ -84,11 +85,11 @@ A coluna **Referência** indica a origem ou o planejamento identificável:
 
 | Status | Requisitos funcionais | Requisitos não funcionais | Total |
 |---|---:|---:|---:|
-| Implementado | 54 | 39 | 93 |
+| Implementado | 55 | 39 | 94 |
 | Parcialmente implementado | 0 | 1 | 1 |
 | Planejado | 18 | 2 | 20 |
 | A validar | 0 | 1 | 1 |
-| **Total** | **72** | **43** | **115** |
+| **Total** | **73** | **43** | **116** |
 
 ## 4. Requisitos funcionais
 
@@ -143,7 +144,8 @@ Os requisitos desta seção possuem implementação total ou parcial no código 
 | RF-031 | Exclusão de registro | Exclui um documento pelo identificador. | Dados | Implementado | Sprint 3 |
 | RF-032 | Verificação de existência | Informa se existe um documento com o identificador consultado. | Dados | Implementado | Sprint 3 |
 | RF-033 | Consulta com filtros | Consulta a coleção aplicando um ou mais filtros compostos por campo, operador e valor. | Dados | Implementado | Sprint 3 |
-| RF-034 | Repositório de usuários | Disponibiliza as operações de dados da coleção `users` por meio do `UserRepository`. | Dados | Implementado | Sprint 3 |
+| RF-034 | Repositório de usuários | Disponibiliza consulta, verificação de existência e exclusão de perfis da coleção `users` por identificador, por meio do repositório de usuários. | Dados | Implementado | Sprint 3; FIX-025 |
+| RF-074 | Ciclo de vida do perfil de usuário | Após a verificação do e-mail, cria idempotentemente o perfil ausente em `users/{uid}`, identificado pelo UID da conta e inicializado com o e-mail vigente no Firebase Authentication. Um perfil existente não é sobrescrito; eventual sincronização após alteração de e-mail permanece futura. A exclusão remove o documento sem excluir a conta Authentication. Uma falha de sincronização não encerra a sessão autenticada. | Dados | Implementado | FIX-025; [`user-profile.md`](../data/user-profile.md); [`firestore-authorization.md`](../security/firestore-authorization.md); ADR-030 |
 | RF-035 | Conversão de timestamps | Converte valores `Timestamp` do Firestore em `Date` ao ler registros. | Dados | Implementado | Sprint 3 |
 | RF-036 | Página Playground de desenvolvimento | Disponibiliza uma página protegida de demonstração manual de recursos compartilhados e integrações de desenvolvimento presentes na página, incluindo tema, Toast, Dialog, loading, botões, inputs, estado/logout de autenticação e requisições HTTP. O acesso exige usuário autenticado e e-mail verificado. A página não representa cobertura de testes automatizados nem funcionalidade de produção. | Desenvolvimento | Implementado | Sprint 3 e 4; FIX-005 e FIX-006 |
 | RF-037 | CRUD Firestore no Playground | Disponibiliza no Playground, para desenvolvimento e teste manual, o componente `FirestoreTest` com ações de criação, consulta, atualização e exclusão na coleção dedicada `playground_users`. A presença da interface não comprova acesso ao Firestore remoto nem valida as Security Rules. | Desenvolvimento | Implementado | Sprint 3; FIX-002 e FIX-005 |
@@ -224,7 +226,7 @@ Os requisitos desta seção possuem implementação total ou parcial no código 
 | RNF-019 | Papéis e nomes acessíveis nos controles compartilhados | Os componentes compartilhados expõem roles e nomes/rótulos acessíveis quando aplicável, incluindo Dialog, Toast, loading/overlay, alternância de tema e botões de ícone. A conformidade global de acessibilidade é tratada separadamente em RNF-022. | Acessibilidade | Implementado | Sprint 4 |
 | RNF-020 | Indicador de foco visível | Componentes interativos exibem foco visível com contraste, usando `focus-visible`. | Acessibilidade | Implementado | Design System |
 | RNF-021 | Foco preso no diálogo | O Dialog usa `cdkTrapFocus`, foco inicial automático e fechamento por `Esc`. | Acessibilidade | Implementado | Sprint 4 |
-| RNF-022 | Objetivo de acessibilidade WCAG 2.2 AA | O objetivo é avaliar as telas e componentes de produção conforme WCAG 2.2 nível AA. O Playground está fora do escopo de conformidade do produto. A conformidade não foi declarada e permanece sujeita a avaliação e registro de evidências. | Acessibilidade | A validar | FIX-017 e `docs/quality/accessibility.md` |
+| RNF-022 | Objetivo de acessibilidade WCAG 2.2 AA | O objetivo é avaliar as telas e componentes de produção conforme WCAG 2.2 nível AA. O Playground está fora do escopo de conformidade do produto. A conformidade não foi declarada e permanece sujeita a avaliação e registro de evidências. | Acessibilidade | A validar | FIX-017; Sprint 11; `docs/quality/accessibility.md` |
 
 ### 5.4 Responsividade e compatibilidade
 
@@ -348,7 +350,7 @@ As divergências históricas sobre Lazy Loading, Playground, estrutura arquitetu
 
 - `docs/Architecture-v1.0.md`
 - `docs/project-status.md`
-- `docs/adr/ADR-001` a `docs/adr/ADR-029`
+- `docs/adr/ADR-001` a `docs/adr/ADR-031`
 - `docs/testing/e2e-strategy.md`
 - `docs/ci/secrets.md`
 - `docs/sprints/sprints.md`

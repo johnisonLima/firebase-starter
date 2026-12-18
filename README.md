@@ -85,9 +85,17 @@ docs/
 │   ├── ADR-001-objetivo-do-projeto.md
 │   ├── ADR-002-não-utilizar-enviroments.md
 │   ├── ...
-│   └── ADR-027-execucao-dos-testes-no-github-actions.md
+│   ├── ADR-030-autorizacao-de-perfis-por-custom-claims-do-firebase-authentication.md
+│   └── ADR-031-selecao-explicita-dos-firebase-emulators.md
 ├── ci/
 │   └── secrets.md
+├── data/
+│   └── user-profile.md
+├── requirements/
+│   ├── requirements.md
+│   └── remediation-backlog.md
+├── security/
+│   └── firestore-authorization.md
 ├── testing/
 │   └── e2e-strategy.md
 ├── sprints/
@@ -107,6 +115,8 @@ docs/
 
 As ADRs registram as decisões arquiteturais importantes do projeto.
 
+A sequência atual contém as ADRs-001 a ADR-031. As decisões mais recentes incluem a autorização de perfis por Custom Claims (ADR-030) e a seleção explícita dos Firebase Emulators (ADR-031).
+
 Cada documento responde às seguintes perguntas:
 
 * Qual era o problema?
@@ -120,7 +130,7 @@ Essa abordagem permite compreender a evolução da arquitetura ao longo do proje
 
 # Roadmap
 
-O histórico das Sprints 1 a 5 está registrado em [`docs/sprints/sprints.md`](docs/sprints/sprints.md). O planejamento das Sprints 6 a 10 está em [`docs/sprints/sprint-planning.md`](docs/sprints/sprint-planning.md). As funcionalidades futuras ainda sem Sprint definida estão em [`docs/sprints/backlog.md`](docs/sprints/backlog.md).
+O histórico das Sprints 1 a 5 está registrado em [`docs/sprints/sprints.md`](docs/sprints/sprints.md). O planejamento das Sprints 6 a 11 está em [`docs/sprints/sprint-planning.md`](docs/sprints/sprint-planning.md). As funcionalidades futuras ainda sem Sprint definida estão em [`docs/sprints/backlog.md`](docs/sprints/backlog.md).
 
 Esses documentos são as fontes de verdade sobre o histórico, o planejamento e o backlog do projeto. Nenhum item de planejamento ou backlog representa funcionalidade já implementada.
 
