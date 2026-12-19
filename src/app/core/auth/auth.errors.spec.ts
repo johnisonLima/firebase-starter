@@ -15,6 +15,12 @@ describe('getAuthErrorMessage', () => {
       'auth/network-request-failed',
       'Erro de conexão. Verifique sua internet.',
     ],
+    ['auth/popup-closed-by-user', 'A janela de autenticação foi fechada antes da conclusão.'],
+    ['auth/popup-blocked', 'O navegador bloqueou a janela de autenticação.'],
+    ['auth/cancelled-popup-request', 'Uma solicitação de autenticação foi cancelada.'],
+    ['auth/account-exists-with-different-credential', 'Já existe uma conta cadastrada com outro método de autenticação.'],
+    ['auth/operation-not-allowed', 'Este método de autenticação não está habilitado.'],
+    ['auth/unauthorized-domain', 'Este domínio não está autorizado para autenticação.'],
   ])('deve mapear o código %s para a mensagem esperada', (code, message) => {
     const error = new FirebaseError(code, 'Erro de autenticação');
 

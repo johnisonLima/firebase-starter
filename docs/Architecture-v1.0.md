@@ -706,6 +706,8 @@ A autenticação será realizada utilizando o Firebase Authentication, responsá
 
 A arquitetura foi projetada para que os mecanismos de autenticação permaneçam concentrados na camada de infraestrutura, evitando que componentes da interface manipulem diretamente credenciais ou informações sensíveis.
 
+O login com Google é oferecido pela funcionalidade de autenticação através do `AuthService`, que permanece como fachada para as operações do Firebase Authentication conforme a [ADR-021](adr/ADR-021-auth-service-como-fachada-de-autenticacao.md). O serviço utiliza `GoogleAuthProvider` e `signInWithPopup()`; o carregamento e o mapeamento de erros são tratados pelos mecanismos centralizados existentes. A inicialização do Firebase Auth em `provideFirebase()` configura `browserPopupRedirectResolver` junto à persistência local, mantendo esses detalhes na infraestrutura conforme a [ADR-022](adr/ADR-022-configuracao-do-firebase-na-infraestrutura.md). O estado de autenticação segue o fluxo existente, incluindo guards, navegação e sincronização do perfil elegível.
+
 ---
 
 ### Autorização

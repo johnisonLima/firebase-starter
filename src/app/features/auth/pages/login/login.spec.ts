@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { FormControl, FormGroup } from '@angular/forms';
 import { provideRouter, Router } from '@angular/router';
 import { signal } from '@angular/core';
@@ -8,6 +9,7 @@ import { APP_BRAND } from '../../../../core/config/brand/brand.token';
 import { AuthService } from '../../../../core/auth/auth.service';
 
 import { Login } from './login';
+import { Button } from '@shared/components/button/button';
 
 const brand: Brand = {
   name: 'Firebase Starter',
@@ -23,6 +25,7 @@ function createAuthServiceMock() {
     error,
     clearError: vi.fn(() => error.set(null)),
     login: vi.fn().mockResolvedValue(undefined),
+    loginWithGoogle: vi.fn().mockResolvedValue(undefined),
   };
 }
 
@@ -33,6 +36,7 @@ interface LoginTestApi {
   }>;
   canSubmit: () => boolean;
   login: () => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
 }
 
 describe('Login', () => {
@@ -161,6 +165,44 @@ describe('Login', () => {
       'senha-segura',
     );
     expect(navigateSpy).toHaveBeenCalledWith(['/dashboard']);
+  });
+
+  it('deve exibir a ação Google e autenticar navegando ao dashboard', async () => {
+    const buttons = fixture.debugElement.queryAll(By.directive(Button));
+
+    expect(buttons[1].nativeElement.textContent).toContain('Continuar com Google');
+    await api.loginWithGoogle();
+
+    expect(authServiceMock.loginWithGoogle).toHaveBeenCalledTimes(1);
+    expect(navigateSpy).toHaveBeenCalledWith(['/dashboard']);
+  });
+
+  it('não deve navegar após falha no login Google e mostra erro do serviço', async () => {
+    authServiceMock.loginWithGoogle.mockImplementation(async () => {
+      authServiceMock.error.set('A janela de autenticação foi fechada antes da conclusão.');
+      throw new Error('popup fechado');
+    });
+
+    await api.loginWithGoogle();
+    fixture.detectChanges();
+
+    expect(navigateSpy).not.toHaveBeenCalled();
+    expect(getText()).toContain('A janela de autenticação foi fechada antes da conclusão.');
+  });
+
+  it('desabilita a ação Google enquanto o AuthService está carregando', () => {
+    authServiceMock.loading.set(true);
+    fixture.detectChanges();
+
+    const buttons = fixture.debugElement.queryAll(By.directive(Button));
+    const googleButton = buttons[1].query(By.css('button'))
+      .nativeElement as HTMLButtonElement;
+
+    expect(buttons[1].componentInstance.disabled()).toBe(true);
+    expect(googleButton.disabled).toBe(true);
+
+    googleButton.click();
+    expect(authServiceMock.loginWithGoogle).not.toHaveBeenCalled();
   });
 
   it('não deve enviar nem navegar quando o formulário for inválido', async () => {
