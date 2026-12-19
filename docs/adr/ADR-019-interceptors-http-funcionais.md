@@ -1,8 +1,6 @@
-# ADR-019 — Interceptors http funcionais
+# ADR-019 — Adoção de Interceptors HTTP Funcionais
 
-### Título
-
-Adoção de Interceptors HTTP Funcionais
+**Status:** Aceita
 
 ### Contexto
 
@@ -74,6 +72,11 @@ Sempre que um novo comportamento transversal precisar ser aplicado às requisiç
 ✖ Interceptors existentes baseados em classes exigiriam migração caso o projeto possua algum legado desse tipo.
 
 ✖ Desenvolvedores familiarizados apenas com a abordagem baseada em classes precisarão se adaptar ao padrão funcional.
+
+## Decisões relacionadas
+
+- [ADR-018 — Interceptor HTTP para loading](ADR-018-interceptor-http-para-loading.md)
+- [ADR-020 — Interceptor de token do Firebase Auth](ADR-020-interceptor-de-token-do-firebase-auth.md)
 
 ### Data
 

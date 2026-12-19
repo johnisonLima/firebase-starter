@@ -1,8 +1,6 @@
-# ADR-023 — Playwright E2E testing
+# ADR-023 — Playwright para Testes End-to-End
 
-### Título
-
-Playwright para Testes End-to-End
+**Status:** Aceita
 
 ### Contexto
 
@@ -144,6 +142,14 @@ A suíte deverá ser estruturada de forma que sua execução possa posteriorment
 ✖ É necessário manter configuração, estrutura e infraestrutura específica para execução dos testes.
 
 ✖ Testes dependentes de ambiente podem exigir configuração adicional para execução local e CI.
+
+## Decisões relacionadas
+
+- [ADR-025 — Autenticação real e reutilização de sessão nos testes E2E](ADR-025-autenticacao-real-e-sessao-reutilizavel-nos-testes-e2e.md)
+- [ADR-026 — Interceptação fail-closed das operações do Firebase Auth nos testes E2E](ADR-026-interceptacao-fail-closed-do-firebase-auth-nos-testes-e2e.md)
+- [ADR-027 — Execução dos testes automatizados no GitHub Actions](ADR-027-execucao-dos-testes-no-github-actions.md)
+- [ADR-029 — Separação dos projetos E2E mockados e autenticados](ADR-029-separacao-dos-projetos-e2e-mockados-e-autenticados.md)
+- [ADR-031 — Seleção explícita dos Firebase Emulators](ADR-031-selecao-explicita-dos-firebase-emulators.md)
 
 ### Data
 

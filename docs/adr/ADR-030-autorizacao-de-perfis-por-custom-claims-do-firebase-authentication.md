@@ -1,9 +1,5 @@
 # ADR-030 — Autorização de perfis por Custom Claims do Firebase Authentication
 
-### Título
-
-Autorização de perfis por Custom Claims do Firebase Authentication
-
 ### Status
 
 Aceita.
@@ -125,11 +121,11 @@ Esta ADR formaliza a política, mas não implementa nem publica Security Rules, 
 
 ### ADRs relacionadas
 
-- [ADR-002 — Não utilizar environments](ADR-002-não-utilizar-enviroments.md)
+- [ADR-002 — Não utilizar environments](ADR-002-nao-utilizar-environments.md)
 - [ADR-003 — Registrar o Firebase durante o bootstrap](ADR-003-registrar-o-firebase-durante-o-bootstrap.md)
 - [ADR-004 — Separar configuração da inicialização do Firebase](ADR-004-separar-configuração-da-inicialização-do-firebase.md)
-- [ADR-007 — Não criar um FirebaseService genérico](ADR-007-não-criar-um-firebaseService-genérico.md)
-- [ADR-012 — Camada de abstração de dados](<ADR-012-camada-de-abstração-de-dados-(data-provider-pattern).md>)
+- [ADR-007 — Não criar um FirebaseService genérico](ADR-007-nao-criar-um-firebase-service-generico.md)
+- [ADR-012 — Camada de abstração de dados](<ADR-012-camada-de-abstracao-de-dados-data-provider-pattern.md>)
 - [ADR-020 — Propagação do Firebase ID Token por AuthInterceptor](ADR-020-interceptor-de-token-do-firebase-auth.md)
 - [ADR-021 — AuthService como fachada única de autenticação](ADR-021-auth-service-como-fachada-de-autenticacao.md)
 - [ADR-022 — Configuração do Firebase na infraestrutura](ADR-022-configuracao-do-firebase-na-infraestrutura.md)
@@ -144,4 +140,3 @@ Esta ADR formaliza a política, mas não implementa nem publica Security Rules, 
 ### Data
 
 10/11/2026
-

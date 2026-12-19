@@ -1,5 +1,7 @@
 # ADR-007 — Não criar um firebaseService genérico
 
+**Status:** Aceita
+
 ## Contexto
 
 Durante a definição da arquitetura da integração entre Angular e Firebase, surgiu a necessidade de decidir se seria criado um serviço genérico (`FirebaseService`) responsável por encapsular o acesso ao `FirebaseApp` e servir de intermediário para todos os demais serviços.
@@ -60,6 +62,13 @@ Cada serviço especializado (Auth, Firestore, Storage, etc.) solicitará diretam
 
 * Cada serviço precisará declarar explicitamente sua dependência do `FIREBASE_APP`.
 * Caso a estratégia de obtenção do `FirebaseApp` mude no futuro, todos os serviços consumidores dependerão do mesmo token (embora a alteração normalmente permaneça centralizada nos Providers).
+
+## Decisões relacionadas
+
+- [ADR-003 — Registrar o Firebase durante o bootstrap](ADR-003-registrar-o-firebase-durante-o-bootstrap.md)
+- [ADR-004 — Separar configuração da inicialização do Firebase](ADR-004-separar-configuração-da-inicialização-do-firebase.md)
+- [ADR-005 — Utilizar o sistema de injeção de dependências para registrar](ADR-005-utilizar-o-sistema-de-injeção-de-dependências-para-registrar.md)
+- [ADR-022 — Configuração do Firebase na infraestrutura](ADR-022-configuracao-do-firebase-na-infraestrutura.md)
 
 ### Data
 

@@ -1,9 +1,5 @@
 # ADR-029 — Separação dos projetos E2E mockados e autenticados
 
-### Título
-
-Separação dos projetos E2E mockados e autenticados
-
 ### Status
 
 Aceita.
@@ -45,10 +41,10 @@ Essa decisão atualiza a dependência dos projetos registrada nas ADR-025 e ADR-
 
 ### ADRs relacionadas
 
-- ADR-023 — Playwright para testes end-to-end
-- ADR-025 — Autenticação real e reutilização de sessão nos testes E2E
-- ADR-026 — Interceptação fail-closed das operações do Firebase Auth nos testes E2E
-- ADR-027 — Execução dos testes automatizados no GitHub Actions
+- [ADR-023 — Playwright para testes end-to-end](<ADR-023-playwright-e2e-testing.md>)
+- [ADR-025 — Autenticação real e reutilização de sessão nos testes E2E](<ADR-025-autenticacao-real-e-sessao-reutilizavel-nos-testes-e2e.md>)
+- [ADR-026 — Interceptação fail-closed das operações do Firebase Auth nos testes E2E](<ADR-026-interceptacao-fail-closed-do-firebase-auth-nos-testes-e2e.md>)
+- [ADR-027 — Execução dos testes automatizados no GitHub Actions](<ADR-027-execucao-dos-testes-no-github-actions.md>)
 
 ### Data
 

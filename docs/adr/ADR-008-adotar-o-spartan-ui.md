@@ -1,4 +1,6 @@
-# ADR 008 – Adotar o Spartan UI como biblioteca de componentes
+# ADR-008 — Adotar o Spartan UI como biblioteca de componentes
+
+**Status:** Aceita
 
 ## Contexto
 

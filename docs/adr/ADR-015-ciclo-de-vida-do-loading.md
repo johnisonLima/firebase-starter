@@ -1,8 +1,6 @@
-# ADR-015 — Ciclo de vida do loading
+# ADR-015 — Ciclo de Vida do Loading sob Responsabilidade do Consumidor
 
-### Título
-
-Ciclo de Vida do Loading sob Responsabilidade do Consumidor
+**Status:** Aceita
 
 ### Contexto
 
@@ -73,6 +71,12 @@ Dessa forma, a responsabilidade pelo ciclo de vida da operação permanece no me
 ✖ Existe risco de esquecer o `stop()` caso a operação não utilize uma estratégia adequada de finalização.
 
 ✖ O uso incorreto do loading pode causar estados visuais inconsistentes.
+
+## Decisões relacionadas
+
+- [ADR-016 — Contador de concorrência do loading global](ADR-016-contador-de-concorrencia-do-loading-global.md)
+- [ADR-017 — Overlay do loading global e loading local](ADR-017-overlay-do-loading-global-e-loading-local.md)
+- [ADR-018 — Interceptor HTTP para loading](ADR-018-interceptor-http-para-loading.md)
 
 ### Data
 

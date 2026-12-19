@@ -1,8 +1,6 @@
 # ADR-004 — Separar configuração da inicialização do Firebase
 
-### Título
-
-Separar configuração da inicialização do Firebase.
+**Status:** Aceita
 
 ### Contexto
 
@@ -35,6 +33,12 @@ Manter `firebase.config.ts` exclusivamente para configuração (FirebaseOptions)
 ✖ Introduz alguns arquivos extras em relação aos exemplos da documentação.
 
 ✖ Exige conhecimento básico do sistema de DI do Angular.
+
+## Decisões relacionadas
+
+- [ADR-003 — Registrar o Firebase durante o bootstrap](ADR-003-registrar-o-firebase-durante-o-bootstrap.md)
+- [ADR-006 — Adotar providers baseados em funções no padrão moderno](ADR-006-adotar-providers-baseados-em-funções-no-padrão-moderno.md)
+- [ADR-022 — Configuração do Firebase na infraestrutura](ADR-022-configuracao-do-firebase-na-infraestrutura.md)
 
 ### Data
 

@@ -2,9 +2,9 @@
 
 ## Status
 
-Substituída pela ADR-028 — Adoção dos breakpoints padrão do Tailwind CSS 4.
+Parcialmente substituída pela ADR-028 quanto à restrição de breakpoints.
 
-> Esta decisão foi substituída pela ADR-028 — Adoção dos breakpoints padrão do Tailwind CSS 4, em 09/11/2026.
+> A restrição a três breakpoints foi substituída pela ADR-028 — Adoção dos breakpoints padrão do Tailwind CSS 4, em 09/11/2026.
 >
 > A ADR-028 passa a ser a referência vigente para a definição dos breakpoints do projeto.
 >
@@ -79,7 +79,6 @@ Rejeitada por exigir maior quantidade de sobrescritas para dispositivos móveis.
 ### Utilização de todos os breakpoints do Tailwind
 
 Rejeitada por aumentar desnecessariamente a complexidade do projeto.
-
 
 ## Data
 

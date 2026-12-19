@@ -1,9 +1,5 @@
 # ADR-028 — Adoção dos breakpoints padrão do Tailwind CSS 4
 
-### Título
-
-Adoção dos breakpoints padrão do Tailwind CSS 4
-
 ### Status
 
 Aceita.
@@ -158,8 +154,8 @@ A adoção dos cinco breakpoints não exige refatoração imediata dos component
 
 ### ADRs relacionadas
 
-- ADR-009 — Adotar Tailwind CSS como estratégia oficial de estilização
-- ADR-010 — Interface mobile first (substituída pela ADR-028)
+- [ADR-009 — Adotar Tailwind CSS como estratégia oficial de estilização](<ADR-009-adotar-tailwind-css.md>)
+- [ADR-010 — Interface mobile first (substituída pela ADR-028)](<ADR-010-interface-mobile-first.md>)
 
 ### Data
 

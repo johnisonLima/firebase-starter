@@ -1,8 +1,6 @@
-# ADR-006 — Adotar providers baseados em funções no padrão moderno
+# ADR-006 — Adotar Providers baseados em funções seguindo o padrão do Angular moderno
 
-### Título
-
-Adotar Providers baseados em funções seguindo o padrão do Angular moderno.
+**Status:** Aceita
 
 ### Contexto
 
@@ -45,6 +43,12 @@ Novas integrações seguirão a mesma abordagem, mantendo a consistência da arq
 ✖ Introduz uma camada adicional de abstração em relação aos exemplos mais simples da documentação.
 
 ✖ Exige conhecimento sobre Providers e Injeção de Dependências para compreender sua implementação.
+
+## Decisões relacionadas
+
+- [ADR-003 — Registrar o Firebase durante o bootstrap](ADR-003-registrar-o-firebase-durante-o-bootstrap.md)
+- [ADR-005 — Utilizar o sistema de injeção de dependências para registrar](ADR-005-utilizar-o-sistema-de-injeção-de-dependências-para-registrar.md)
+- [ADR-022 — Configuração do Firebase na infraestrutura](ADR-022-configuracao-do-firebase-na-infraestrutura.md)
 
 ### Data
 

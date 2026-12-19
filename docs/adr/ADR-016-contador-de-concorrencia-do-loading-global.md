@@ -1,8 +1,6 @@
-# ADR-016 — Contador de concorrencia do loading global
+# ADR-016 — Controle de Concorrência do Loading Global por Contador
 
-### Título
-
-Controle de Concorrência do Loading Global por Contador
+**Status:** Aceita
 
 ### Contexto
 
@@ -60,13 +58,13 @@ A cada chamada de `start()`, o contador será incrementado:
 start() → contador + 1
 ```
 
-A cada chamada de `stop()`, o contador será decrementado:
+A cada chamada de `stop()`, o contador será decrementado, desde que seja maior que zero. Se o contador já estiver em zero, ele permanecerá em zero. O contador nunca poderá assumir um valor negativo:
 
 ```text
-stop() → contador - 1
+stop() → max(0, contador - 1)
 ```
 
-O estado global de loading será considerado ativo enquanto existir pelo menos uma operação em andamento:
+O contador não ficará abaixo de zero, mesmo diante de chamadas desbalanceadas a `stop()`. O estado global de loading será considerado ativo enquanto existir pelo menos uma operação em andamento:
 
 ```text
 contador > 0 → loading ativo
@@ -110,9 +108,15 @@ O contador representa, portanto, o número de operações que ainda possuem load
 
 ✖ A implementação possui maior complexidade do que um simples estado booleano.
 
-✖ Chamadas desbalanceadas de `start()` e `stop()` podem deixar o contador inconsistente.
+✖ Chamadas de `start()` sem o `stop()` correspondente podem manter o contador acima de zero e o Loading ativo.
 
 ✖ É necessário garantir que cada operação finalize corretamente seu ciclo de loading.
+
+## Decisões relacionadas
+
+- [ADR-015 — Ciclo de vida do loading](ADR-015-ciclo-de-vida-do-loading.md)
+- [ADR-017 — Overlay do loading global e loading local](ADR-017-overlay-do-loading-global-e-loading-local.md)
+- [ADR-018 — Interceptor HTTP para loading](ADR-018-interceptor-http-para-loading.md)
 
 ### Data
 

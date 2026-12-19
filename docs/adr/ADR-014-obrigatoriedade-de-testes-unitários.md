@@ -1,12 +1,10 @@
-# ADR-014 — Obrigatoriedade de testes unitários
+# ADR-014 — Obrigatoriedade de Testes Unitários para Código de Domínio
 
-### Título
-
-Obrigatoriedade de Testes Unitários para Código de Domínio
+**Status:** Aceita
 
 ### Contexto
 
-O Software uma camada de domínio responsável por concentrar regras de negócio, algoritmos, utilitários, validadores, parsers, helpers e demais componentes que implementam comportamento puro da aplicação.
+O software possui uma camada de domínio responsável por concentrar regras de negócio, algoritmos, utilitários, validadores, parsers, helpers e demais componentes que implementam comportamento puro da aplicação.
 
 Esses componentes representam a base do sistema e tendem a ser reutilizados em diversos módulos. Um erro em uma função de domínio pode propagar comportamentos incorretos para múltiplas funcionalidades.
 
@@ -52,7 +50,7 @@ Todo código pertencente à camada de domínio deverá possuir testes unitários
 
 ### Decisão
 
-Será obrigatório que **todo código da camada de domínio possua testes unitários utilizando Vitest**.
+Será obrigatório que **todo código que implemente comportamento de domínio possua testes unitários utilizando Vitest**, independentemente do diretório em que esteja localizado. O critério é a responsabilidade e o comportamento do código, não sua localização física.
 
 Essa regra inclui, mas não se limita a:
 
@@ -100,6 +98,11 @@ Componentes cuja responsabilidade seja exclusivamente de interface gráfica, con
 ✖ Maior quantidade de arquivos no projeto.
 
 ✖ Necessidade de manutenção da suíte de testes durante evoluções do domínio.
+
+## Decisões relacionadas
+
+- [ADR-023 — Playwright para testes end-to-end](ADR-023-playwright-e2e-testing.md)
+- [ADR-027 — Execução dos testes automatizados no GitHub Actions](ADR-027-execucao-dos-testes-no-github-actions.md)
 
 ### Data
 

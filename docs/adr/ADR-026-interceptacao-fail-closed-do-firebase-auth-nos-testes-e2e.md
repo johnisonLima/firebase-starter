@@ -1,9 +1,5 @@
 # ADR-026 — Interceptação fail-closed das operações do Firebase Auth nos testes E2E
 
-### Título
-
-Interceptação fail-closed das operações do Firebase Auth nos testes E2E
-
 ### Status
 
 Aceita.
@@ -121,9 +117,9 @@ Uma única infraestrutura intercepta as chamadas do Firebase Authentication, res
 
 ### ADRs relacionadas
 
-- ADR-023 — Playwright para testes end-to-end
-- ADR-025 — Autenticação real e reutilização de sessão nos testes E2E
-- ADR-027 — Execução dos testes automatizados no GitHub Actions
+- [ADR-023 — Playwright para testes end-to-end](<ADR-023-playwright-e2e-testing.md>)
+- [ADR-025 — Autenticação real e reutilização de sessão nos testes E2E](<ADR-025-autenticacao-real-e-sessao-reutilizavel-nos-testes-e2e.md>)
+- [ADR-027 — Execução dos testes automatizados no GitHub Actions](<ADR-027-execucao-dos-testes-no-github-actions.md>)
 
 ### Data
 

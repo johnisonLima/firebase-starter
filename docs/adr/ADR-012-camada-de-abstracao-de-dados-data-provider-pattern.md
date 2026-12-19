@@ -1,8 +1,6 @@
-# ADR-012 — Camada de abstração de dados (data-provider-pattern)
+# ADR-012 — Camada de Abstração de Dados (Data Provider Pattern)
 
-### Título
-
-Camada de Abstração de Dados (Data Provider Pattern)
+**Status:** Aceita
 
 ### Contexto
 

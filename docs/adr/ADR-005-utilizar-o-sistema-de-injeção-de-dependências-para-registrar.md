@@ -1,8 +1,6 @@
-# ADR-005 — Utilizar o sistema de injeção de dependências para registrar
+# ADR-005 — Utilizar o sistema de Injeção de Dependências do Angular para registrar dependências externas
 
-### Título
-
-Utilizar o sistema de Injeção de Dependências do Angular para registrar dependências externas.
+**Status:** Aceita
 
 ### Contexto
 
@@ -47,6 +45,12 @@ Essa estratégia será adotada para o Firebase e servirá como padrão para futu
 ✖ Exige compreensão do sistema de Injeção de Dependências do Angular.
 
 ✖ Introduz uma pequena complexidade inicial para projetos simples.
+
+## Decisões relacionadas
+
+- [ADR-003 — Registrar o Firebase durante o bootstrap](ADR-003-registrar-o-firebase-durante-o-bootstrap.md)
+- [ADR-006 — Adotar providers baseados em funções no padrão moderno](ADR-006-adotar-providers-baseados-em-funções-no-padrão-moderno.md)
+- [ADR-022 — Configuração do Firebase na infraestrutura](ADR-022-configuracao-do-firebase-na-infraestrutura.md)
 
 ### Data
 

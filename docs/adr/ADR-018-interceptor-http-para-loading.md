@@ -1,8 +1,6 @@
-# ADR-018 — Interceptor http para loading
+# ADR-018 — Controle Automático do Loading Global por Interceptor HTTP
 
-### Título
-
-Controle Automático do Loading Global por Interceptor HTTP
+**Status:** Aceita
 
 ### Contexto
 

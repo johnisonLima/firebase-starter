@@ -1,8 +1,10 @@
 # ADR-011 — Feature Organization Pattern
 
+**Status:** Aceita
+
 ## Contexto
 
-O Sofftware será desenvolvido utilizando Angular 21 com Standalone Components e organizado por funcionalidades (Feature-Based Architecture).
+O software será desenvolvido utilizando Angular 21 com Standalone Components e organizado por funcionalidades (Feature-Based Architecture).
 
 Com o crescimento da aplicação, torna-se necessário definir um padrão único para organização interna das features, garantindo previsibilidade, facilidade de manutenção e escalabilidade.
 
@@ -249,7 +251,7 @@ Embora ainda seja válido, o termo **containers** tornou-se menos semântico no 
 
 ## ADRs Relacionadas
 
-- ADR-010 — Interface Mobile First
+- [ADR-010 — Interface Mobile First](<ADR-010-interface-mobile-first.md>)
 
 ## Data
 

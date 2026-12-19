@@ -1,5 +1,6 @@
+# ADR-009 — Adotar Tailwind CSS como estratégia oficial de estilização
 
-# ADR 009 – Adotar Tailwind CSS como estratégia oficial de estilização
+**Status:** Aceita
 
 ## Contexto
 

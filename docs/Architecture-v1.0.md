@@ -947,6 +947,10 @@ As ADRs registradas no repositório são:
 | ADR-025 | Autenticação real e reutilização de sessão nos testes E2E        |
 | ADR-026 | Interceptação fail-closed das operações do Firebase Auth nos testes E2E |
 | ADR-027 | Execução dos testes automatizados no GitHub Actions              |
+| ADR-028 | Adoção dos breakpoints padrão do Tailwind CSS 4                 |
+| ADR-029 | Separação dos projetos E2E mockados e autenticados              |
+| ADR-030 | Autorização de perfis por Custom Claims do Firebase Authentication |
+| ADR-031 | Seleção explícita dos Firebase Emulators                        |
 
 A estratégia E2E implementada está detalhada em [`testing/e2e-strategy.md`](testing/e2e-strategy.md).
 

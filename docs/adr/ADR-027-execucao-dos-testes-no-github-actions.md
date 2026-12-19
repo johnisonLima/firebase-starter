@@ -1,12 +1,10 @@
 # ADR-027 — Execução dos testes automatizados no GitHub Actions
 
-### Título
-
-Execução dos testes automatizados no GitHub Actions
-
 ### Status
 
-Aceita. A execução normal do workflow no GitHub Actions foi validada com sucesso na FIX-020. O comportamento de Pull Requests de fork e de Dependabot sem secrets não foi validado diretamente.
+Aceita; a execução E2E foi atualizada pela ADR-031. A execução normal do workflow no GitHub Actions foi validada com sucesso na FIX-020. O comportamento de Pull Requests de fork e de Dependabot sem secrets não foi validado diretamente.
+
+A composição original dos projetos E2E e a divisão entre execução mockada e autenticada foram atualizadas pelas ADR-029 e ADR-031. As demais decisões desta ADR permanecem como registro do workflow de CI.
 
 ### Contexto
 
@@ -134,11 +132,11 @@ O job `verify` executa sempre as verificações independentes de credenciais. O 
 
 ### ADRs relacionadas
 
-- ADR-014 — Obrigatoriedade de testes unitários para código de domínio
-- ADR-023 — Playwright para testes end-to-end
-- ADR-024 — Segurança na autenticação de requisições à API
-- ADR-025 — Autenticação real e reutilização de sessão nos testes E2E
-- ADR-026 — Interceptação fail-closed das operações do Firebase Auth nos testes E2E
+- [ADR-014 — Obrigatoriedade de testes unitários para código de domínio](<ADR-014-obrigatoriedade-de-testes-unitários.md>)
+- [ADR-023 — Playwright para testes end-to-end](<ADR-023-playwright-e2e-testing.md>)
+- [ADR-024 — Segurança na autenticação de requisições à API](<ADR-024-seguranca-na-autenticacao-de-requisicoes-a-api.md>)
+- [ADR-025 — Autenticação real e reutilização de sessão nos testes E2E](<ADR-025-autenticacao-real-e-sessao-reutilizavel-nos-testes-e2e.md>)
+- [ADR-026 — Interceptação fail-closed das operações do Firebase Auth nos testes E2E](<ADR-026-interceptacao-fail-closed-do-firebase-auth-nos-testes-e2e.md>)
 
 ### Data
 

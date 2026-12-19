@@ -1,8 +1,6 @@
-# ADR-021 — Auth-service como fachada de autenticacao
+# ADR-021 — AuthService como Fachada Única de Autenticação
 
-### Título
-
-AuthService como Fachada Única de Autenticação
+**Status:** Aceita
 
 ### Contexto
 
@@ -85,6 +83,11 @@ Essa decisão não impede uma futura separação. Caso uma dessas responsabilida
 ✖ Exige atenção para evitar que o serviço se transforme em um *God Service*.
 
 ✖ Uma futura separação poderá exigir refatoração caso alguma responsabilidade deixe de ser coesa.
+
+## Decisões relacionadas
+
+- [ADR-020 — Interceptor de token do Firebase Auth](ADR-020-interceptor-de-token-do-firebase-auth.md)
+- [ADR-022 — Configuração do Firebase na infraestrutura](ADR-022-configuracao-do-firebase-na-infraestrutura.md)
 
 ### Data
 

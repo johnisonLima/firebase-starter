@@ -1,8 +1,6 @@
-# ADR-003 — Registrar o Firebase durante o bootstrap
+# ADR-003 — Registrar o Firebase durante o bootstrap da aplicação
 
-### Título
-
-Registrar o Firebase durante o bootstrap da aplicação.
+**Status:** Aceita
 
 ### Contexto
 
@@ -37,6 +35,13 @@ Registrar o Firebase durante o bootstrap utilizando Providers, garantindo que o 
 ✖ Pequeno aumento no tempo de inicialização da aplicação.
 
 ✖ Necessidade de tratar eventuais falhas na inicialização.
+
+## Decisões relacionadas
+
+- [ADR-004 — Separar configuração da inicialização do Firebase](ADR-004-separar-configuração-da-inicialização-do-firebase.md)
+- [ADR-005 — Utilizar o sistema de injeção de dependências para registrar](ADR-005-utilizar-o-sistema-de-injeção-de-dependências-para-registrar.md)
+- [ADR-006 — Adotar providers baseados em funções no padrão moderno](ADR-006-adotar-providers-baseados-em-funções-no-padrão-moderno.md)
+- [ADR-022 — Configuração do Firebase na infraestrutura](ADR-022-configuracao-do-firebase-na-infraestrutura.md)
 
 ### Data
 

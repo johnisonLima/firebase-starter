@@ -1,5 +1,7 @@
 # ADR-013 — URL Design Pattern
 
+**Status:** Aceita
+
 ## Contexto
 
 O software utiliza uma arquitetura baseada em funcionalidades (Feature-Based Architecture), onde cada módulo possui sua própria organização interna de componentes, serviços, modelos e rotas.
@@ -143,9 +145,8 @@ Rejeitada por dificultar a escalabilidade e aumentar o acoplamento entre funcion
 
 ## ADRs Relacionadas
 
-- ADR-010 — Interface Mobile First
-- ADR-011 — Feature Organization Pattern
-
+- [ADR-010 — Interface Mobile First](<ADR-010-interface-mobile-first.md>)
+- [ADR-011 — Feature Organization Pattern](<ADR-011-feature-organization-pattern.md>)
 
 ## Data
 

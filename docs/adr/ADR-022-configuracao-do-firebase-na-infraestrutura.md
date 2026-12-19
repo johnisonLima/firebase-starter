@@ -1,8 +1,6 @@
-# ADR-022 — Configuração do firebase na infraestrutura
+# ADR-022 — Configuração do Firebase na Camada de Infraestrutura
 
-### Título
-
-Configuração do Firebase na Camada de Infraestrutura
+**Status:** Aceita
 
 ### Contexto
 
@@ -101,6 +99,13 @@ Essa decisão mantém os detalhes tecnológicos do Firebase isolados na infraest
 ✖ Exige compreensão do mecanismo de Dependency Injection.
 
 ✖ Alterações na configuração do Firebase exigem conhecimento da camada de infraestrutura.
+
+## Decisões relacionadas
+
+- [ADR-003 — Registrar o Firebase durante o bootstrap](ADR-003-registrar-o-firebase-durante-o-bootstrap.md)
+- [ADR-004 — Separar configuração da inicialização do Firebase](ADR-004-separar-configuração-da-inicialização-do-firebase.md)
+- [ADR-005 — Utilizar o sistema de injeção de dependências para registrar](ADR-005-utilizar-o-sistema-de-injeção-de-dependências-para-registrar.md)
+- [ADR-006 — Adotar providers baseados em funções no padrão moderno](ADR-006-adotar-providers-baseados-em-funções-no-padrão-moderno.md)
 
 ### Data
 

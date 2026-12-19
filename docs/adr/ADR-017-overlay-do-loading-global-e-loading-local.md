@@ -1,8 +1,6 @@
-# ADR-017 — Overlay do loading global e loading local
+# ADR-017 — Diferenciação entre Loading Global e Loading Local
 
-### Título
-
-Diferenciação entre Loading Global e Loading Local
+**Status:** Aceita
 
 ### Contexto
 
@@ -103,6 +101,12 @@ Essa distinção garante que o bloqueio da interface seja utilizado somente quan
 ✖ O desenvolvedor precisa escolher corretamente entre Loading Global e Loading Local.
 
 ✖ O Overlay global exige cuidados adicionais com acessibilidade e gerenciamento da interação durante o bloqueio.
+
+## Decisões relacionadas
+
+- [ADR-015 — Ciclo de vida do loading](ADR-015-ciclo-de-vida-do-loading.md)
+- [ADR-016 — Contador de concorrência do loading global](ADR-016-contador-de-concorrencia-do-loading-global.md)
+- [ADR-018 — Interceptor HTTP para loading](ADR-018-interceptor-http-para-loading.md)
 
 ### Data
 

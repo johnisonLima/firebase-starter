@@ -1,12 +1,10 @@
 # ADR-025 — Autenticação real e reutilização de sessão nos testes E2E
 
-### Título
-
-Autenticação real e reutilização de sessão nos testes E2E
-
 ### Status
 
-Aceita.
+Aceita; a separação entre projetos E2E foi atualizada pela ADR-029.
+
+A configuração de projetos descrita nesta ADR registra o arranjo original; a separação vigente entre projetos mockados e autenticados está definida na ADR-029. Permanecem vigentes os requisitos de autenticação real e reutilização de sessão.
 
 ### Contexto
 
@@ -112,10 +110,10 @@ O projeto `setup` executa o login uma vez pela interface e persiste o estado de 
 
 ### ADRs relacionadas
 
-- ADR-014 — Obrigatoriedade de testes unitários para código de domínio
-- ADR-023 — Playwright para testes end-to-end
-- ADR-026 — Interceptação fail-closed das operações do Firebase Auth nos testes E2E
-- ADR-027 — Execução dos testes automatizados no GitHub Actions
+- [ADR-014 — Obrigatoriedade de testes unitários para código de domínio](<ADR-014-obrigatoriedade-de-testes-unitários.md>)
+- [ADR-023 — Playwright para testes end-to-end](<ADR-023-playwright-e2e-testing.md>)
+- [ADR-026 — Interceptação fail-closed das operações do Firebase Auth nos testes E2E](<ADR-026-interceptacao-fail-closed-do-firebase-auth-nos-testes-e2e.md>)
+- [ADR-027 — Execução dos testes automatizados no GitHub Actions](<ADR-027-execucao-dos-testes-no-github-actions.md>)
 
 ### Data
 

@@ -1,8 +1,6 @@
 # ADR-024 — Segurança na Autenticação de Requisições à API
 
-### Título
-
-Segurança na Autenticação de Requisições à API
+**Status:** Aceita
 
 ### Contexto
 
@@ -51,7 +49,7 @@ Essa configuração será responsável por estabelecer quais origens podem receb
 
 O `AuthInterceptor` será responsável por verificar a origem da requisição e controlar o envio do Firebase ID Token.
 
-Requisições destinadas a origens não confiáveis não deverão receber o token, mesmo quando houver um usuário autenticado.
+Requisições destinadas a origens não confiáveis não deverão receber o token, mesmo quando houver um usuário autenticado. URLs relativas serão resolvidas em relação à origem da aplicação; a origem resultante será comparada à lista de origens confiáveis antes do envio do token.
 
 A responsabilidade arquitetural será dividida da seguinte forma:
 
@@ -94,6 +92,11 @@ Valida a credencial recebida
 ✖ O `AuthInterceptor` passa a depender de uma configuração adicional da aplicação.
 
 ✖ A verificação de origem adiciona complexidade ao fluxo de transporte da credencial.
+
+## Decisões relacionadas
+
+- [ADR-020 — Interceptor de token do Firebase Auth](ADR-020-interceptor-de-token-do-firebase-auth.md)
+- [ADR-030 — Autorização de perfis por Custom Claims do Firebase Authentication](ADR-030-autorizacao-de-perfis-por-custom-claims-do-firebase-authentication.md)
 
 ### Data
 

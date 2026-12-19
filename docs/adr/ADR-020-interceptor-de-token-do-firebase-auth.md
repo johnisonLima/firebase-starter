@@ -1,8 +1,6 @@
-# ADR-020 — Interceptor de token do firebase auth
+# ADR-020 — Propagação do Firebase ID Token por AuthInterceptor
 
-### Título
-
-Propagação do Firebase ID Token por AuthInterceptor
+**Status:** Aceita
 
 ### Contexto
 

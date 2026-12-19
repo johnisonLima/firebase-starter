@@ -44,13 +44,13 @@ Também era necessário executar os testes mockados no CI sem credenciais, mante
 
 ### ADRs relacionadas
 
-- ADR-002 — Não utilizar environments
-- ADR-004 — Separar configuração da inicialização do Firebase
-- ADR-022 — Configuração do Firebase na infraestrutura
-- ADR-025 — Autenticação real e sessão reutilizável nos testes E2E
-- ADR-026 — Interceptação fail-closed do Firebase Auth nos testes E2E
-- ADR-027 — Execução dos testes no GitHub Actions
-- ADR-029 — Separação dos projetos E2E mockados e autenticados
+- [ADR-002 — Não utilizar environments](<ADR-002-nao-utilizar-environments.md>)
+- [ADR-004 — Separar configuração da inicialização do Firebase](<ADR-004-separar-configuração-da-inicialização-do-firebase.md>)
+- [ADR-022 — Configuração do Firebase na infraestrutura](<ADR-022-configuracao-do-firebase-na-infraestrutura.md>)
+- [ADR-025 — Autenticação real e sessão reutilizável nos testes E2E](<ADR-025-autenticacao-real-e-sessao-reutilizavel-nos-testes-e2e.md>)
+- [ADR-026 — Interceptação fail-closed do Firebase Auth nos testes E2E](<ADR-026-interceptacao-fail-closed-do-firebase-auth-nos-testes-e2e.md>)
+- [ADR-027 — Execução dos testes no GitHub Actions](<ADR-027-execucao-dos-testes-no-github-actions.md>)
+- [ADR-029 — Separação dos projetos E2E mockados e autenticados](<ADR-029-separacao-dos-projetos-e2e-mockados-e-autenticados.md>)
 
 ### Data
 
