@@ -12,6 +12,7 @@ import { User } from '../models/user';
 import {
   EnsureProfileResult,
   UserDataProvider,
+  UserProfileData
 } from './user-data-provider';
 
 export class FirestoreUserDataProvider implements UserDataProvider {
@@ -23,10 +24,7 @@ export class FirestoreUserDataProvider implements UserDataProvider {
     return doc(this.firestore, Collections.USERS, uid);
   }
 
-  public async ensureProfile(
-    uid: string,
-    email: string
-  ): Promise<EnsureProfileResult> {
+  public async ensureProfile(uid: string, profile: UserProfileData): Promise<EnsureProfileResult> {
     const userRef = this.getUserDocRef(uid);
 
     return runTransaction(this.firestore, async transaction => {
@@ -36,7 +34,7 @@ export class FirestoreUserDataProvider implements UserDataProvider {
         return 'already-existed';
       }
 
-      transaction.set(userRef, { email });
+      transaction.set(userRef, profile);
 
       return 'created';
     });

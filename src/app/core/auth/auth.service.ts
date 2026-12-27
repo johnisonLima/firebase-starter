@@ -1,18 +1,19 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { createUserWithEmailAndPassword, 
-      onAuthStateChanged, 
       sendEmailVerification, 
       sendPasswordResetEmail, 
       signInWithEmailAndPassword, 
       signOut, 
       User, 
       GoogleAuthProvider,
-      signInWithPopup 
+      signInWithPopup, 
+      onIdTokenChanged
 } from 'firebase/auth';
 import { getAuthErrorMessage } from './auth.errors';
 
 import { FIREBASE_AUTH } from '../firebase/firebase.tokens';
 import { UserRepository } from '@core/data/repositories/user.repository';
+import { UserProfileData } from '@core/data/providers/user-data-provider';
 
 export type AuthState =   
   | 'unknown'
@@ -24,6 +25,21 @@ export type ProfileSyncState =
   | 'syncing'
   | 'synced'
   | 'error';
+
+export type AuthorizationState =
+  | 'unknown'
+  | 'authorized'
+  | 'verification-required'
+  | 'unsupported-provider'
+  | 'error';
+
+export type AuthProvider =
+  | 'password'
+  | 'google.com'
+  | 'phone'
+  | 'custom'
+  | 'unknown';
+
 
 @Injectable({
   providedIn: 'root'
@@ -38,6 +54,8 @@ export class AuthService {
   private readonly _error = signal<string | null>(null);
 
   private readonly _authState = signal<AuthState>('unknown');
+  private readonly _authorizationState = signal<AuthorizationState>('unknown');
+  private readonly _authProvider = signal<AuthProvider>('unknown');
 
   private _resolveAuthInitialization!: () => void;
 
@@ -52,6 +70,12 @@ export class AuthService {
   readonly error = this._error.asReadonly();
 
   readonly authState = this._authState.asReadonly();
+  readonly authorizationState = this._authorizationState.asReadonly();
+  readonly authProvider = this._authProvider.asReadonly();
+
+  readonly isAuthorized = computed(
+    () => this.authorizationState() === 'authorized'
+  );
 
   readonly isAuthenticated = computed(() => this.user() !== null);
   readonly userName = computed(() => this.user()?.displayName ?? '');
@@ -65,7 +89,7 @@ export class AuthService {
   readonly profileSyncError = this._profileSyncError.asReadonly();
 
   constructor() {
-    onAuthStateChanged(this.auth, async user => {
+    onIdTokenChanged(this.auth, async user => {
 
       const sessionVersion = ++this._authSessionVersion;
 
@@ -79,8 +103,18 @@ export class AuthService {
       );
 
       if (user) {
+         await this.evaluateAuthorization(user, sessionVersion);
+
+        if (!this.isCurrentSession(user, sessionVersion)) {
+          return;
+        }
+
         await this.ensureUserProfile(user, sessionVersion);
+
       } else {
+        this._authorizationState.set('unknown');
+        this._authProvider.set('unknown');
+
         this._profileSyncState.set('idle');
         this._profileSyncError.set(null);
       }
@@ -163,6 +197,8 @@ export class AuthService {
       return;
     }
 
+    await this.execute(() => user.getIdToken(true));    
+
     const currentUser = this.auth.currentUser;
 
     this._user.set(currentUser);
@@ -217,17 +253,18 @@ export class AuthService {
       return;
     }
 
-    if (!user.emailVerified || !user.email) {
-      this._profileSyncState.set('idle');
-      this._profileSyncError.set(null);
-      return;
-    }
+    const profile: UserProfileData = {
+      ...(user.email && { email: user.email }),
+      ...(user.phoneNumber && { phone: user.phoneNumber }),
+      ...(user.displayName && { name: user.displayName }),
+      ...(user.photoURL && { photoURL: user.photoURL }),
+    };
 
     this._profileSyncState.set('syncing');
     this._profileSyncError.set(null);
 
     try {
-      await this.userRepository.ensureProfile(user.uid, user.email);
+      await this.userRepository.ensureProfile(user.uid, profile);
 
       if (!this.isCurrentSession(user, sessionVersion)) {
         return;
@@ -254,5 +291,71 @@ export class AuthService {
       sessionVersion === this._authSessionVersion &&
       this.auth.currentUser?.uid === user.uid
     );
+  }
+
+  private async evaluateAuthorization(user: User, sessionVersion: number): Promise<void> {
+    this._authorizationState.set('unknown');
+    this._authProvider.set('unknown');
+
+    try {
+      const tokenResult = await user.getIdTokenResult();
+
+      if (!this.isCurrentSession(user, sessionVersion)) {
+        return;
+      }
+
+      const provider = tokenResult.signInProvider;
+
+      switch (provider) {
+        case 'password':
+          this._authProvider.set('password');
+          this._authorizationState.set(
+            tokenResult.claims['email_verified'] === true
+              ? 'authorized'
+              : 'verification-required'
+          );
+          break;
+
+        case 'google.com':
+          this._authProvider.set('google.com');
+          this._authorizationState.set(
+            tokenResult.claims['email_verified'] === true
+              ? 'authorized'
+              : 'verification-required'
+          );
+          break;
+
+        case 'phone':
+          this._authProvider.set('phone');
+          this._authorizationState.set(
+            typeof tokenResult.claims['phone_number'] === 'string' &&
+            tokenResult.claims['phone_number'].length > 0
+              ? 'authorized'
+              : 'verification-required'
+          );
+          break;
+
+        case 'custom':
+          this._authProvider.set('custom');
+          this._authorizationState.set(
+            tokenResult.claims['whatsapp_verified'] === true
+              ? 'authorized'
+              : 'verification-required'
+          );
+          break;
+
+        default:
+          this._authProvider.set('unknown');
+          this._authorizationState.set('unsupported-provider');
+          break;
+      }
+    } catch {
+      if (!this.isCurrentSession(user, sessionVersion)) {
+        return;
+      }
+
+      this._authProvider.set('unknown');
+      this._authorizationState.set('error');
+    }
   }
 }

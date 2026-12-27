@@ -7,6 +7,7 @@ import { FirestoreUserDataProvider } from '../providers/firestore-user-data-prov
 import {
   EnsureProfileResult,
   UserDataProvider,
+  UserProfileData
 } from '../providers/user-data-provider';
 
 @Injectable({ providedIn: 'root' })
@@ -21,9 +22,9 @@ export class UserRepository {
 
   public ensureProfile(
     uid: string,
-    email: string
+    profile: UserProfileData
   ): Promise<EnsureProfileResult> {
-    return this.provider.ensureProfile(uid, email);
+    return this.provider.ensureProfile(uid, profile);
   }
 
   public findById(uid: string): Promise<User | null> {
